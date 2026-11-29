@@ -1,0 +1,6 @@
+{
+  "name": "Simple Chat",
+  "description": "A refined, private messaging platform with end-to-end encryption, real-time messaging, voice and video calls, status updates, channels, and AI intelligence.",
+  "requestFramePermissions": ["microphone", "camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

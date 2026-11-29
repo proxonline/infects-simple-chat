@@ -1,0 +1,309 @@
+{
+  "entities": {
+    "PublicUser": {
+      "title": "PublicUser",
+      "description": "Public profile, presence, privacy preferences, and E2EE public key (PII-isolated)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "status": { "type": "string", "enum": ["online", "offline", "away"] },
+        "lastSeen": { "type": "string", "format": "date-time" },
+        "publicKeyJson": { "type": "string" },
+        "keyFingerprint": { "type": "string" },
+        "privacy": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "username", "displayName", "status", "lastSeen", "createdAt"]
+    },
+    "UsernameClaim": {
+      "title": "UsernameClaim",
+      "description": "Atomic unique handle reservation",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "createdAt"]
+    },
+    "PrivateUser": {
+      "title": "PrivateUser",
+      "description": "Owner-only PII, preferences, blocklist, muted items, starred refs, and E2EE key backup",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "username": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "bio": { "type": "string" },
+        "settings": { "type": "object" },
+        "blockedUids": { "type": "array" },
+        "mutedIds": { "type": "array" },
+        "starredMessageRefs": { "type": "array" },
+        "encryptedKeyBackup": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "username", "displayName", "createdAt"]
+    },
+    "ContactEntry": {
+      "title": "ContactEntry",
+      "description": "Owner-scoped saved contact entry",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "contactUserId": { "type": "string" },
+        "nickname": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "contactUserId", "createdAt"]
+    },
+    "Conversation": {
+      "title": "Conversation",
+      "description": "Private 1-to-1 or group conversation with wrapped E2EE keys",
+      "type": "object",
+      "properties": {
+        "group": { "type": "boolean" },
+        "participants": { "type": "array" },
+        "participantRoles": { "type": "object" },
+        "groupName": { "type": "string" },
+        "groupDescription": { "type": "string" },
+        "groupPhotoURL": { "type": "string" },
+        "inviteCode": { "type": "string" },
+        "whoCanSend": { "type": "string", "enum": ["all", "admins"] },
+        "whoCanEditInfo": { "type": "string", "enum": ["admins", "all"] },
+        "groupKeys": { "type": "object" },
+        "pinnedMessageId": { "type": "string" },
+        "pinnedMessageText": { "type": "string" },
+        "ephemeralSeconds": { "type": "integer" },
+        "lastMessage": { "type": "string" },
+        "lastMessageType": { "type": "string" },
+        "lastMessageSenderId": { "type": "string" },
+        "lastMessageTime": { "type": "string", "format": "date-time" },
+        "lastMessageEncrypted": { "type": "boolean" },
+        "unreadCounts": { "type": "object" },
+        "typingUsers": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["group", "participants", "createdAt", "updatedAt"]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "End-to-end encrypted or rich media message inside a conversation",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "memberUids": { "type": "array" },
+        "senderId": { "type": "string" },
+        "senderName": { "type": "string" },
+        "text": { "type": "string" },
+        "cipherText": { "type": "string" },
+        "iv": { "type": "string" },
+        "encrypted": { "type": "boolean" },
+        "senderPublicKeyJson": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "audio", "document", "gif", "sticker", "poll", "location", "contact", "link", "system"] },
+        "mediaUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "fileSize": { "type": "integer" },
+        "mimeType": { "type": "string" },
+        "audioDuration": { "type": "integer" },
+        "stickerId": { "type": "string" },
+        "stickerLabel": { "type": "string" },
+        "poll": { "type": "object" },
+        "pollVotes": { "type": "object" },
+        "effect": { "type": "string" },
+        "spoiler": { "type": "boolean" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "linkPreview": { "type": "object" },
+        "location": { "type": "object" },
+        "sharedContact": { "type": "object" },
+        "replyTo": { "type": "object" },
+        "forwardedFrom": { "type": "object" },
+        "reactions": { "type": "object" },
+        "edited": { "type": "boolean" },
+        "deletedFor": { "type": "array" },
+        "deletedForEveryone": { "type": "boolean" },
+        "pinned": { "type": "boolean" },
+        "deliveredTo": { "type": "array" },
+        "readBy": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["conversationId", "memberUids", "senderId", "senderName", "mediaType", "createdAt"]
+    },
+    "StatusStory": {
+      "title": "StatusStory",
+      "description": "24-hour status story update",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "authorPhotoURL": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video"] },
+        "text": { "type": "string" },
+        "bgColor": { "type": "string" },
+        "mediaUrl": { "type": "string" },
+        "caption": { "type": "string" },
+        "audience": { "type": "string", "enum": ["everyone", "contacts"] },
+        "viewers": { "type": "array" },
+        "reactions": { "type": "object" },
+        "expiresAt": { "type": "string", "format": "date-time" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "authorName", "mediaType", "audience", "expiresAt", "createdAt"]
+    },
+    "Channel": {
+      "title": "Channel",
+      "description": "Broadcast channel",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "ownerId": { "type": "string" },
+        "adminUids": { "type": "array" },
+        "publicChannel": { "type": "boolean" },
+        "inviteCode": { "type": "string" },
+        "reactionsEnabled": { "type": "boolean" },
+        "subscriberCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "ownerId", "adminUids", "publicChannel", "subscriberCount", "createdAt", "updatedAt"]
+    },
+    "ChannelPost": {
+      "title": "ChannelPost",
+      "description": "Broadcast post within a channel",
+      "type": "object",
+      "properties": {
+        "channelId": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "text": { "type": "string" },
+        "mediaType": { "type": "string", "enum": ["text", "image", "video", "document"] },
+        "mediaUrl": { "type": "string" },
+        "fileName": { "type": "string" },
+        "pinned": { "type": "boolean" },
+        "edited": { "type": "boolean" },
+        "reactions": { "type": "object" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["channelId", "authorId", "authorName", "mediaType", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "Call log and signaling session record",
+      "type": "object",
+      "properties": {
+        "conversationId": { "type": "string" },
+        "callerId": { "type": "string" },
+        "callerName": { "type": "string" },
+        "callerPhotoURL": { "type": "string" },
+        "calleeId": { "type": "string" },
+        "calleeName": { "type": "string" },
+        "calleePhotoURL": { "type": "string" },
+        "participants": { "type": "array" },
+        "group": { "type": "boolean" },
+        "callType": { "type": "string", "enum": ["audio", "video"] },
+        "status": { "type": "string", "enum": ["ringing", "connecting", "connected", "ended", "rejected", "missed", "failed"] },
+        "e2eeEnabled": { "type": "boolean" },
+        "durationSeconds": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["callerId", "callerName", "participants", "group", "callType", "status", "createdAt"]
+    },
+    "MediaFile": {
+      "title": "MediaFile",
+      "description": "Shared media file metadata and optional inline payload",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string" },
+        "fileName": { "type": "string" },
+        "mimeType": { "type": "string" },
+        "size": { "type": "integer" },
+        "chunkCount": { "type": "integer" },
+        "inlineData": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerUid", "mimeType", "size", "chunkCount", "createdAt"]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Chunked base64 segment for larger uploaded media files",
+      "type": "object",
+      "properties": {
+        "mediaId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "index": { "type": "integer" },
+        "data": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mediaId", "ownerUid", "index", "data", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/publicUsers/{userId}": {
+      "schema": { "$ref": "PublicUser" },
+      "description": "Public user profiles and E2EE public keys"
+    },
+    "/usernames/{username}": {
+      "schema": { "$ref": "UsernameClaim" },
+      "description": "Atomic unique username registry"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "PrivateUser" },
+      "description": "Owner-only private user account data and settings"
+    },
+    "/users/{userId}/contacts/{contactId}": {
+      "schema": { "$ref": "ContactEntry" },
+      "description": "User's private contact list"
+    },
+    "/conversations/{conversationId}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "1-to-1 and group conversations"
+    },
+    "/conversations/{conversationId}/messages/{messageId}": {
+      "schema": { "$ref": "ChatMessage" },
+      "description": "Conversation messages"
+    },
+    "/groupInvites/{inviteCode}": {
+      "schema": { "$ref": "Conversation" },
+      "description": "Group invite lookup"
+    },
+    "/statuses/{statusId}": {
+      "schema": { "$ref": "StatusStory" },
+      "description": "24-hour status stories"
+    },
+    "/channels/{channelId}": {
+      "schema": { "$ref": "Channel" },
+      "description": "Broadcast channels"
+    },
+    "/channels/{channelId}/subscribers/{subscriberId}": {
+      "schema": { "$ref": "PublicUser" },
+      "description": "Channel subscriptions"
+    },
+    "/channels/{channelId}/posts/{postId}": {
+      "schema": { "$ref": "ChannelPost" },
+      "description": "Channel broadcast posts"
+    },
+    "/calls/{callId}": {
+      "schema": { "$ref": "CallSession" },
+      "description": "Call signaling and history"
+    },
+    "/mediaFiles/{mediaId}": {
+      "schema": { "$ref": "MediaFile" },
+      "description": "Shared uploaded media metadata and inline payloads"
+    },
+    "/mediaFiles/{mediaId}/chunks/{chunkId}": {
+      "schema": { "$ref": "MediaChunk" },
+      "description": "Chunked media payloads for larger files"
+    }
+  }
+}
